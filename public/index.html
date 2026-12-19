@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SG</div>
+        <div><strong>GradeTrack</strong><small>Student management</small></div>
+      </div>
+      <div class="side-label">MENU</div>
+      <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="#students">♙ <span>Students</span></a>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>Keep learning</strong>
+        <p>Track progress, celebrate improvement and keep every grade organised.</p>
+      </div>
+      <div class="side-footer">CodeAlpha · Java Internship</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1>Student Grade Tracker</h1>
+          <p class="subtitle">Manage student marks and monitor class performance.</p>
+        </div>
+        <div class="topbar-right"><span class="live-dot"></span> Java backend connected</div>
+      </header>
+
+      <section class="stats-grid" id="dashboard">
+        <article class="stat-card">
+          <div class="stat-icon purple">♙</div>
+          <p>Total students</p><strong id="totalStudents">0</strong><small>Registered students</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">∑</div>
+          <p>Class average</p><strong id="classAverage">0.00</strong><small>Average of student averages</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">↑</div>
+          <p>Highest mark</p><strong id="highestMark">0</strong><small>Best subject score</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">↓</div>
+          <p>Lowest mark</p><strong id="lowestMark">0</strong><small>Lowest subject score</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">NEW RECORD</p><h2>Add student</h2></div>
+            <span class="heading-icon">＋</span>
+          </div>
+          <form id="studentForm">
+            <label for="rollNo">Roll number</label>
+            <input id="rollNo" name="rollNo" placeholder="e.g. 101" maxlength="30" required>
+            <label for="studentName">Student name</label>
+            <input id="studentName" name="name" placeholder="Enter full name" maxlength="60" required>
+            <div class="marks-title"><span>Subject marks</span><span>Out of 100</span></div>
+            <div class="marks-grid">
+              <div><label for="mark1">Subject 1</label><input id="mark1" name="mark1" type="number" min="0" max="100" placeholder="0–100" required></div>
+              <div><label for="mark2">Subject 2</label><input id="mark2" name="mark2" type="number" min="0" max="100" placeholder="0–100" required></div>
+              <div><label for="mark3">Subject 3</label><input id="mark3" name="mark3" type="number" min="0" max="100" placeholder="0–100" required></div>
+            </div>
+            <button class="primary-button" type="submit">＋ Add student</button>
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="panel list-panel" id="students">
+          <div class="panel-heading list-heading">
+            <div><p class="eyebrow">CLASS RECORDS</p><h2>All students</h2></div>
+            <input class="search-input" id="searchInput" placeholder="Search students..." aria-label="Search students">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>STUDENT</th><th>SUBJECT MARKS</th><th>AVERAGE</th><th>HIGHEST</th><th>LOWEST</th><th></th></tr></thead>
+              <tbody id="studentTable">
+                <tr><td colspan="6" class="empty-state">No student records yet. Add your first student.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="recordCount">Showing 0 students</span><span>Marks are out of 100</span></div>
+        </article>
+      </section>
+      <footer>Student Grade Tracker <span>Built with Java 11 · HTML · CSS · JavaScript</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
